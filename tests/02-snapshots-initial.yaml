@@ -1,0 +1,51 @@
+---
+# Initial Snapshot 1 - Test ADD event
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-1
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: initial
+  annotations:
+    description: "First test snapshot"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-1
+
+---
+# Initial Snapshot 2 - Test ADD event
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-2
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: initial
+  annotations:
+    description: "Second test snapshot"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-2
+
+---
+# Initial Snapshot 3 - Test ADD event
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-3
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: initial
+  annotations:
+    description: "Third test snapshot"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-3
+

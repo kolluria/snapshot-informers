@@ -1,0 +1,34 @@
+---
+# Batch Snapshot 1 - Test multiple ADD events
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-batch-1
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: batch
+  annotations:
+    description: "Batch test snapshot 1"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-4
+
+---
+# Batch Snapshot 2 - Test multiple ADD events
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-batch-2
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: batch
+  annotations:
+    description: "Batch test snapshot 2"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-5
+

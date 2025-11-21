@@ -1,0 +1,90 @@
+---
+# Test PVC 1 - Small volume
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-pvc-1
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    volume-id: "1"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: wcpglobal-storage-profile
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+# Test PVC 2 - Medium volume
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-pvc-2
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    volume-id: "2"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: wcpglobal-storage-profile
+  resources:
+    requests:
+      storage: 2Gi
+
+---
+# Test PVC 3 - Large volume
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-pvc-3
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    volume-id: "3"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: wcpglobal-storage-profile
+  resources:
+    requests:
+      storage: 5Gi
+
+---
+# Test PVC 4 - For batch testing
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-pvc-4
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    volume-id: "4"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: wcpglobal-storage-profile
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+# Test PVC 5 - For batch testing
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-pvc-5
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    volume-id: "5"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: wcpglobal-storage-profile
+  resources:
+    requests:
+      storage: 1Gi
+

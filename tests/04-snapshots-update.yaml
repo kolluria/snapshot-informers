@@ -1,0 +1,41 @@
+---
+# Updated Snapshot 1 - Test UPDATE event
+# Apply this after snapshot-1 is created to trigger UPDATE events
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-1
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: updated
+    updated: "true"
+  annotations:
+    description: "First test snapshot - UPDATED"
+    update-timestamp: "2024-01-01T00:00:00Z"
+    test-annotation: "This annotation was added during update"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-1
+
+---
+# Updated Snapshot 2 - Test UPDATE event
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: snapshot-2
+  namespace: snapshots
+  labels:
+    app: snapshot-test
+    test-phase: updated
+    updated: "true"
+  annotations:
+    description: "Second test snapshot - UPDATED"
+    update-timestamp: "2024-01-01T00:00:00Z"
+    test-annotation: "This annotation was added during update"
+spec:
+  volumeSnapshotClassName: volumesnapshotclass-delete
+  source:
+    persistentVolumeClaimName: test-pvc-2
+
